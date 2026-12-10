@@ -1,3 +1,5 @@
+import math
+
 # Task 2: Functions (15 points)
 #
 # Write the four functions below. Keep the names and the parameters exactly as shown.
@@ -26,20 +28,43 @@
 
 
 def format_price(amount):
-    # TODO
-    pass
+    return f"P{amount:,.2f}"
 
 
 def unit_price(base, qty, member=False):
-    # TODO
-    pass
+    if qty >= 50:
+        price = base * 0.80
+    elif qty >= 10:
+        price = base * 0.90
+    else:
+        price = base
+
+    if member:
+        price = price * 0.95
+
+    return round(price, 2)
 
 
 def shipping_fee(weight_kg, express=False):
-    # TODO
-    pass
+    if weight_kg <= 1:
+        fee = 80
+    else:
+        extra_kg = math.ceil(weight_kg - 1)
+        fee = 80 + extra_kg * 25
+
+    if fee > 300:
+        fee = 300
+
+    if express:
+        fee = fee * 2
+
+    return fee    
 
 
 def make_sku(name, category, number):
-    # TODO
-    pass
+    cat_part = category.strip()[:3].upper()
+    words = name.strip().split()
+    name_part = "".join(word[0].upper() for word in words)
+    num_part = f"{number:03d}"
+    return f"{cat_part}-{name_part}-{num_part}"
+    
